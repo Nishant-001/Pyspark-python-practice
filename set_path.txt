@@ -1,0 +1,3 @@
+$env:PYSPARK_PYTHON = "$PWD\.venv\Scripts\python.exe"
+$env:PYSPARK_DRIVER_PYTHON = "$PWD\.venv\Scripts\python.exe"
+$env:PATH = "$PWD\.venv\Scripts;$env:PATH"

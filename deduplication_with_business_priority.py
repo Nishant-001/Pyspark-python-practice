@@ -12,7 +12,7 @@
 
 # Driver code:
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import to_timestamp,col,first_value,row_number
+from pyspark.sql.functions import to_timestamp,col,first_value,row_number,to_utc_timestamp,to_unix_timestamp,from_utc_timestamp
 from pyspark.sql.window import Window
 
 spark = SparkSession.builder \
@@ -35,7 +35,7 @@ df = spark.createDataFrame(
     ["emp_id", "name", "salary", "updated_at", "record_id"]
 ).withColumn(
     "updated_at",
-    to_timestamp("updated_at")
+    from_utc_timestamp(to_timestamp("updated_at"),"Asia/Kolkata")
 )
 # ordered_df=df.orderBy(col("salary").desc(),col("updated_at").desc(),col("record_id").desc()).groupBy("emp_id").agg(
 #     first_value("name").alias("name"),
