@@ -54,6 +54,7 @@ for record in transactions:
 
         category_di = di[user_id]["category_wise"]
         category_di[category] = category_di.get(category, 0) + amount
+        # di[user_id]["category_wise"][category] = di[user_id]["category_wise"].get(category, 0) + amount
 
         di[user_id]["success_count"] += 1
 
